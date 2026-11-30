@@ -23,7 +23,7 @@ export default function TextEntry(props: Props) {
 
   return (
     <input
-      class="h-10 m-1 text-2xl text-center w-32 rounded-xl bg-green-300 text-white hover:shadow-md transition duration-150 ease-in-out hover:bg-orange-400"
+      class="h-10 m-1 text-2xl text-center w-16 rounded-xl bg-teal-400 text-white hover:shadow-md transition duration-150 ease-in-out hover:bg-orange-400"
       type="text"
       name="fname"
       value={props.parameter.value}
