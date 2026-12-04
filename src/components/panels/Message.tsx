@@ -13,11 +13,11 @@ interface Props {
 
 export default function Message(props: Props) {
   function createControl(parameter: ParameterJSON) {
+    console.log(parameter);
     return [
-      <span class="inline items-center">
         <Switch>
           <Match when={parameter.type === 'BooleanP'}>
-            <ParameterToggle parameter={parameter} updatePage={props.updatePage} />
+            <ParameterToggle parameter={parameter} updatePage={props.updatePage}/>
           </Match>
           <Match when={parameter.type === 'ClickP'}>
             <ParameterButton parameter={parameter} updatePage={props.updatePage} />
@@ -44,7 +44,6 @@ export default function Message(props: Props) {
             {createControls(parameter.collections)}
           </Match>
         </Switch>
-      </span>,
     ];
   }
 
@@ -59,15 +58,8 @@ export default function Message(props: Props) {
   }
 
   return (
-    <Panel class="flex-1 max-w-lg z-10">
+    <Panel class="flex-1 flex-wrap text-left max-w-lg z-10">
       <div class="contents">
-
-        {/* <div>
-  <div style="display: contents;">
-    <div class="inline">C1 sadsad sdfs dfsd fsd f sdf sd fsdf sd fsd fsdf sdf sadfs fsdf sdf sdf sdf sf sdf sdf Long text that wraps onto another line</div>
-  </div>
-  <div class="inline">C2</div>
-</div> */}
         <For each={props.message()}>
           {(content) => (
             <Switch>
@@ -75,10 +67,10 @@ export default function Message(props: Props) {
                 {createControl(content.data as ParameterJSON)}
               </Match>
               <Match when={content.type === 'text'}>
-                <span
-                  class="inline text-gray-600 text-2xl"
+                <div
+                  class="contents text-gray-600 text-2xl"
                   innerHTML={content.data as string}
-                ></span>
+                ></div>
               </Match>
             </Switch>
           )}

@@ -2,6 +2,7 @@ import { sendParameter } from '../../lib/util';
 import { Popover, PopoverButton, PopoverPanel, Transition, Menu, MenuItem } from 'terracotta';
 import { For } from 'solid-js';
 import type { JSX } from 'solid-js';
+import { twMerge } from 'tailwind-merge';
 
 interface Props {
   parameter: ParameterJSON;
@@ -12,7 +13,7 @@ var currVal: String;
 
 export default function Choice(props: Props) {
   return (
-    <Popover defaultOpen={false} class="m-1 inline-block">
+    <Popover defaultOpen={false} class={twMerge(`m-1 ${props.parameter.classes ?? ''}`)}>
       {({ isOpen }): JSX.Element => (
         <>
           <PopoverButton class="range h-10 p-0 w-32 text-2xl rounded-xl bg-orange-500 hover:bg-cyan-500 items-center transition duration-150 ease-in-out hover:scale-110">

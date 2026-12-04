@@ -4,6 +4,7 @@ type ParameterJSON = {
   nickname: string;
   value: string;
   type: string;
+  classes: string;
   visible: boolean;
   choices: [string];
   collections: [ParameterJSON];

@@ -23,6 +23,7 @@
     "pngjs": "^7.0.0",
     "rollup": "^4.18.1",
     "solid-select": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
     "terracotta": "^1.0.5",
     "wnumb": "^1.2.0"
   },

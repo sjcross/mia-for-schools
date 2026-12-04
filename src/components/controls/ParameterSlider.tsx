@@ -4,6 +4,7 @@ import { createUniqueId, onMount } from 'solid-js';
 import noUiSlider from 'nouislider';
 import 'nouislider/dist/nouislider.css';
 import wNumb from 'wnumb';
+import { twMerge } from 'tailwind-merge';
 
 interface Props {
   parameter: ParameterJSON;
@@ -12,7 +13,6 @@ interface Props {
 
 export default function Slider(props: Props) {
   const sliderId = createUniqueId();
-  var sliderWidth: number = 64;
 
   const matchArray = props.parameter.nickname.match(/(.+)S{(.+)}/);
   if (matchArray == null) return;
@@ -20,8 +20,6 @@ export default function Slider(props: Props) {
   const groups = matchArray[2].match(/^([\-0-9]+)\|([\-0-9]+)\|([0-9\.]+)(?:\|W([0-9\.]+))?$/);
 
   if (groups == null) return;
-
-  if (groups[4] != undefined) sliderWidth = parseFloat(groups[4]);
 
   const decimalPlacesGroups = groups[3].match(/([0-9]+)\.([0-9]+)/);
   var decimalPlaces = 0;
@@ -55,7 +53,9 @@ export default function Slider(props: Props) {
   return (
     <span
       id={sliderId}
-      class={`inline-flex h-4 m-4 ml-4 mr-4 w-${sliderWidth} rounded-full bg-emerald-400 appearance-none transition duration-150 ease-in-out hover:scale-105 active:scale-105 hover:bg-orange-500 active:bg-orange-500 mx-auto`}
+      class={twMerge(
+        `inline-flex h-4 m-4 ml-4 mr-4 w-64 rounded-full bg-emerald-400 appearance-none transition duration-150 ease-in-out hover:scale-105 active:scale-105 hover:bg-orange-500 active:bg-orange-500 mx-auto ${props.parameter.classes ?? ''}`
+      )}
     ></span>
   );
 }

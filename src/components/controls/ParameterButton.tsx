@@ -1,3 +1,4 @@
+import { twMerge } from 'tailwind-merge';
 import { sendParameter } from '../../lib/util';
 
 interface Props {
@@ -8,9 +9,9 @@ interface Props {
 export default function ParameterButton(props: Props) {
   return (
     <button
-      class="cursor-pointer inline h-12 w-auto !p-0 !m-0 rounded-xl bg-cyan-500 text-3xl text-white border-none
+      class={twMerge(`cursor-pointer h-12 w-auto rounded-xl bg-cyan-500 text-3xl text-white border-none
       disabled:opacity-50 disabled:hover:bg-violet-500 transition duration-150 ease-in-out
-      hover:scale-110 disabled:hover:scale-100 hover:bg-orange-500"
+      hover:scale-110 disabled:hover:scale-100 hover:bg-orange-500 ${props.parameter.classes ?? ''}`)}
       name="fname"
       innerHTML={props.parameter.nickname}
       onClick={() =>

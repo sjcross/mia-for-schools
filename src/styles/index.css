@@ -75,6 +75,12 @@
 }
 
 @source "../";
+@source inline("inline");
+@source inline("inline-block");
+@source inline("relative");
+@source inline("left-1/2");
+@source inline("block");
+@source inline("text-center");
 @source inline("{bg,text}-emerald-{400,500}");
 @source inline("{bg,text}-red-500");
 @source inline("{bg,text}-orange-500");
@@ -84,13 +90,16 @@
 @source inline("hover:text-white");
 @source inline("text-purple-400");
 @source inline("italic");
+@source inline("text-{left,justify}");
 @source inline("text-{md,xl}");
 @source inline("text-{2,3,4,5}xl");
 @source inline("m-{0,2}");
 @source inline("mb-{1,2,4,6,8,20}");
 @source inline("mt-{6,8}");
-@source inline("ml-{2,12,16,20,auto}");
-@source inline("mr-{auto}");
+@source inline("ml-{2,8,12,16,20,64,auto}");
+@source inline("mr-{64,auto}");
+@source inline("mx-{auto}");
+@source inline("px-auto");
 @source inline("border-4");
 @source inline("border-black");
 @source inline("w-{8,12,fit,full}");
@@ -268,4 +277,17 @@ svg {
 
 .equal-shadow {
   box-shadow: var(--equal-shadow);
+}
+
+.mia-h {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #10b981;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.mia-p {
+  text-align: justify;
+  margin-bottom: 1rem;
 }

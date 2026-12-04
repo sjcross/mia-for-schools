@@ -1,3 +1,4 @@
+import { twMerge } from 'tailwind-merge';
 import { sendParameter } from '../../lib/util';
 
 interface Props {
@@ -23,7 +24,7 @@ export default function TextEntry(props: Props) {
 
   return (
     <input
-      class="h-10 m-1 text-2xl text-center w-16 rounded-xl bg-teal-400 text-white hover:shadow-md transition duration-150 ease-in-out hover:bg-orange-400"
+    class={twMerge(`h-10 m-1 text-2xl text-center w-16 rounded-xl bg-teal-400 text-white hover:shadow-md transition duration-150 ease-in-out hover:bg-orange-400 ${props.parameter.classes ?? ''}`)}
       type="text"
       name="fname"
       value={props.parameter.value}
